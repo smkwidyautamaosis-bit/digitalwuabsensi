@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Siswa - SMK Widya Utama</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=20251012-modern-v2">
+    <link rel="icon" href="https://i.imgur.com/7nRTJ42.png" type="image/png">
+</head>
+<body class="auth-layout">
+    <div class="auth-card">
+        <div class="auth-logo-container">
+            <img src="https://i.imgur.com/7nRTJ42.png" alt="Logo SMK Widya Utama" class="auth-logo">
+        </div>
+        
+        <div class="auth-header">
+            <h2>Absensi Manual</h2>
+            <p>Jika QR code bermasalah, masukkan data Anda di sini.</p>
+        </div>
+
+        <form id="manual-attendance-form">
+            <div class="form-group">
+                <label for="kelas-select">Pilih Kelas Anda</label>
+                <select id="kelas-select" required></select>
+            </div>
+            <div class="form-group">
+                <label for="nis-input">Masukkan NIS</label>
+                <input type="number" id="nis-input" placeholder="Contoh: 252610001" required>
+            </div>
+            <!-- Status Baru: Sakit & Izin -->
+            <div class="form-group">
+                <label for="status-select">Status Kehadiran</label>
+                <select id="status-select" required>
+                    <option value="">-- Pilih Status --</option>
+                    <option value="Hadir">Hadir</option>
+                    <option value="Sakit">Sakit</option>
+                    <option value="Izin">Izin</option>
+                </select>
+            </div>
+            <button type="submit" class="btn">Kirim Absensi</button>
+        </form>
+
+        <a href="login.html" class="link">Masuk sebagai Admin</a>
+    </div>
+    
+    <div id="toast" class="toast"></div>
+
+    <div id="success-popup" class="popup-overlay">
+        <div class="popup-card">
+            <div class="popup-icon">
+                <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="25" cy="25" r="25" fill="#28a745"/><path d="M14 25.5L21 32.5L36 17.5" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h2>Completed</h2>
+            <p>Absensi Anda berhasil dikirim.</p>
+            <span>OK</span>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="assets/js/firebase.js?v=20251007"></script>
+    <script src="assets/js/main.js?v=20251012-modern-v2"></script>
+</body>
+</html>
